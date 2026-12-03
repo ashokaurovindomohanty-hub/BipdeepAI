@@ -1,0 +1,17 @@
+import { ethers } from "ethers";
+import fs from "fs";
+import dotenv from "dotenv";
+dotenv.config();
+const abi = JSON.parse(fs.readFileSync("build/contracts_TripleReceiptBridge_sol_TripleReceiptBridge.abi","utf8"));
+const provider = new ethers.JsonRpcProvider(process.env.RPC);
+const wallet = new ethers.Wallet(process.env.PK, provider);
+const c = new ethers.Contract("0xd7278b29D1858BB4047e39d05B3AE0d1FbFE9E7B", abi, wallet);
+const id = ethers.id("test-id-1");
+console.log("Attesting B...");
+let tx = await c.attestReceiptB(id);
+console.log("TX B:", tx.hash); await tx.wait();
+console.log("Minting C...");
+tx = await c.mintReceiptC(id);
+console.log("TX C:", tx.hash); await tx.wait();
+console.log("Verify:", await c.verify(id));
+console.log("Receipt point 1:", await c.receipts(id, 1));

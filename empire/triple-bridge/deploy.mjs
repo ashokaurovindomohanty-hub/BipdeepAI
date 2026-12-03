@@ -1,0 +1,10 @@
+import { ethers } from "ethers";
+import fs from "fs";
+const abi = JSON.parse(fs.readFileSync("build/contracts_TripleReceiptBridge_sol_TripleReceiptBridge.abi","utf8"));
+const bin = "0x" + fs.readFileSync("build/contracts_TripleReceiptBridge_sol_TripleReceiptBridge.bin","utf8").trim();
+console.log("ABI + BIN loaded, bytes:", bin.length);
+// For testnet: const provider = new ethers.JsonRpcProvider("https://sepolia.infura.io/v3/YOUR_KEY");
+// const wallet = new ethers.Wallet("YOUR_PRIVATE_KEY", provider);
+// const factory = new ethers.ContractFactory(abi, bin, wallet);
+// const c = await factory.deploy(); await c.waitForDeployment(); console.log("Deployed:", await c.getAddress());
+console.log("Ready to deploy — add RPC + key to deploy.mjs");

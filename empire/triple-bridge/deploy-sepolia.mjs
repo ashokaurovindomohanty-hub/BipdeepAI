@@ -1,0 +1,13 @@
+import { ethers } from "ethers";
+import fs from "fs";
+import dotenv from "dotenv";
+dotenv.config();
+const abi = JSON.parse(fs.readFileSync("build/contracts_TripleReceiptBridge_sol_TripleReceiptBridge.abi","utf8"));
+const bin = "0x" + fs.readFileSync("build/contracts_TripleReceiptBridge_sol_TripleReceiptBridge.bin","utf8").trim();
+const provider = new ethers.JsonRpcProvider(process.env.RPC);
+const wallet = new ethers.Wallet(process.env.PK, provider);
+const factory = new ethers.ContractFactory(abi, bin, wallet);
+console.log("Deploying from:", wallet.address);
+const c = await factory.deploy();
+await c.waitForDeployment();
+console.log("TripleReceiptBridge deployed to:", await c.getAddress());
