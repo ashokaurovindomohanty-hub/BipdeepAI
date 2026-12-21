@@ -1,22 +1,21 @@
-# Python cache
+# Python
 __pycache__/
 *.pyc
-# Python test results
-htmlcov/
-.coverage
-# Python virtual environment
+.venv/
 venv/
-# IDE files
+.ruff_cache/
+
+# Node.js and Next.js
+node_modules/
+.next/
+out/
+
+# Test artifacts
+.coverage
+htmlcov/
+
+# Local tooling
 .vscode/
-#launch.json
-#.vscode/
-#.alcache/
-#.alpackages/
-#.snapshots/
-#.output/
-#*.app
-#rad.json
-#*.g.xlf
-#*.bclicense
-#*.flf
-#TestResults.xml
+.vercel/
+.env*
+!.env.example
