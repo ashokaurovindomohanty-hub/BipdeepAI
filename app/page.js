@@ -9,8 +9,10 @@ async function askAI() {
   const j = await r.json()
   setAnswer(j.answer)
 }
-// in JSX:
-<input value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Ask BipdeepAI..." />
-<button onClick={askAI}>Ask</button>
-<p>{answer}</p>
-
+return (
+  <>
+    <input value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Ask BipdeepAI..." />
+    <button onClick={askAI}>Ask</button>
+    <p>{answer}</p>
+  </>
+)
