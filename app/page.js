@@ -1,3 +1,5 @@
+"use client"
+import { useState } from "react"
 const [prompt, setPrompt] = useState("")
 const [answer, setAnswer] = useState("")
 async function askAI() {
