@@ -22,3 +22,6 @@ Deployable ML workspace: explore Iris or upload CSV, train Random Forest, review
 - Optional auth to save projects
 ## Note
 Keep AGENTS.md untouched — this file is the human context.
+## Orchestrator v1
+Flow: User prompt -> Orchestrator -> Compaction -> Model Routing -> Swarm (Analyzer/Predictor/Explainer) -> Answer
+File: `bipdeepai/orchestrator.py` handles compaction (last 5 msgs + summary), token efficiency, routing (fast <50 chars else powerful), swarm voting.
