@@ -73,7 +73,7 @@ export default function Home() {
   const [activeSection, setActiveSection] = useState("overview");
   const [fileName, setFileName] = useState("Iris sample dataset");
 
-  const columns = useMemo(() => Object.keys(rows[0] ?? {}), [rows]);
+  const columns = useMemo(()=> rows[0] ? Object.keys(rows[0]) : [],[rows])
   const featureColumns = useMemo(
     () => columns.filter((column) => column !== targetColumn),
     [columns, targetColumn],
