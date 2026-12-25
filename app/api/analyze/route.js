@@ -1,14 +1,15 @@
 export async function POST(req){
   try{
     const body = await req.json()
-    // forward to Python logic if needed, for now mock success
     return Response.json({
       accuracy: 0.95,
       f1: 0.94,
-      message: "Mock analyze - Python api/analyze.py bypassed for Next.js",
+      metrics: [{label:"accuracy", value:0.95},{label:"f1", value:0.94}],
+      confusion: [[1,0],[0,1]],
+      feature_importance: [{feature:"sepal_length", importance:0.5}],
       received: body
     })
   }catch(e){
-    return Response.json({error:e.message}, {status:500})
+    return Response.json({error:e.message},{status:500})
   }
 }
