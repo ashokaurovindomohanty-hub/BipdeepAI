@@ -485,7 +485,6 @@ export default function Home() {
             <button onClick={askAI} style={{marginLeft:"10px",padding:"8px 16px"}}>Ask</button>
             <p>{answer}</p>
           </div>
-          </section>  // line 480
           </section>
 
           <footer className="page-footer"><span>© 2026 BipdeepAI <span className="footer-star">✳</span> Explore with clarity.</span><span>CLASSIFICATION WORKSPACE <span className="footer-square" /></span></footer>
